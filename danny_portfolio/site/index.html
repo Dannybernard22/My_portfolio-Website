@@ -1521,6 +1521,7 @@
               <form class="contact-form" id="contactForm" action="https://formsubmit.co/sdannybernard22@gmail.com" method="POST">
                 <input type="hidden" name="_subject" value="New portfolio enquiry — Danny Bernard">
                 <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" id="cfNext" value="https://dannybernard22.github.io/My_portfolio-Website/?sent=1#contact">
                 <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
 
                 <div class="form-row">
@@ -2541,54 +2542,45 @@
       });
     }
 
-    // Contact inquiry form -> sdannybernard22@gmail.com (FormSubmit AJAX + mailto fallback)
+    // Contact inquiry form -> sdannybernard22@gmail.com (native FormSubmit POST on live host, mailto fallback locally)
     var contactForm = document.getElementById("contactForm");
     if (contactForm) {
       var cfSubmit = document.getElementById("cfSubmit");
       var cfLabel = cfSubmit.querySelector("span");
       var cfStatus = document.getElementById("cfStatus");
+      var cfNext = document.getElementById("cfNext");
+      var isLocal = location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+
+      if (cfNext && !isLocal) {
+        cfNext.value = location.origin + location.pathname + "?sent=1#contact";
+      }
+
+      if (new URLSearchParams(location.search).get("sent") === "1") {
+        cfStatus.className = "form-status ok";
+        cfStatus.textContent = "Thanks! Your inquiry has been sent to sdannybernard22@gmail.com.";
+      }
 
       contactForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var name = document.getElementById("cfName").value.trim();
-        var email = document.getElementById("cfEmail").value.trim();
-        var subject = document.getElementById("cfSubject").value.trim() || "Portfolio inquiry";
-        var message = document.getElementById("cfMessage").value.trim();
+        if (isLocal) {
+          e.preventDefault();
+          var name = document.getElementById("cfName").value.trim();
+          var email = document.getElementById("cfEmail").value.trim();
+          var subject = document.getElementById("cfSubject").value.trim() || "Portfolio inquiry";
+          var message = document.getElementById("cfMessage").value.trim();
+          var mailtoHref = "mailto:sdannybernard22@gmail.com?subject=" +
+            encodeURIComponent(subject + " — " + name) +
+            "&body=" + encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
 
-        cfSubmit.disabled = true;
-        cfLabel.textContent = "Sending…";
-        cfStatus.className = "form-status";
-        cfStatus.textContent = "";
-
-        var mailtoHref = "mailto:sdannybernard22@gmail.com?subject=" +
-          encodeURIComponent(subject + " — " + name) +
-          "&body=" + encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
-
-        fetch("https://formsubmit.co/ajax/sdannybernard22@gmail.com", {
-          method: "POST",
-          headers: { "Accept": "application/json" },
-          body: new FormData(contactForm)
-        }).then(function (res) {
-          return res.json().then(function (data) { return { ok: res.ok, data: data }; });
-        }).then(function (out) {
-          if (out.ok && (out.data.success === "true" || out.data.success === true)) {
-            cfStatus.className = "form-status ok";
-            cfStatus.textContent = "Thanks, " + name + ". Your inquiry has been sent to sdannybernard22@gmail.com.";
-            contactForm.reset();
-          } else {
-            throw new Error(out.data && out.data.message ? out.data.message : "Delivery unavailable");
-          }
-        }).catch(function () {
           cfStatus.className = "form-status err";
-          cfStatus.textContent = "Could not submit directly from this session. ";
+          cfStatus.textContent = "FormSubmit requires your live domain. On localhost, ";
           var mailLink = document.createElement("a");
           mailLink.href = mailtoHref;
-          mailLink.textContent = "Open pre-filled email to sdannybernard22@gmail.com ›";
+          mailLink.textContent = "open pre-filled email to sdannybernard22@gmail.com ›";
           cfStatus.appendChild(mailLink);
-        }).finally(function () {
-          cfSubmit.disabled = false;
-          cfLabel.textContent = "Send inquiry";
-        });
+          return;
+        }
+        cfSubmit.disabled = true;
+        cfLabel.textContent = "Sending…";
       });
     }
   </script>
