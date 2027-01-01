@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -363,20 +363,22 @@
     }
     .card-visual {
       position: relative;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
-      background: #efeff4;
+      background: #f4f4f7;
       display: grid;
       place-items: center;
     }
-    .bento-wide .card-visual { aspect-ratio: 21 / 10; }
+    .bento-wide .card-visual { aspect-ratio: 16 / 9; max-height: 540px; }
     .card-visual img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
     }
+    .card-visual[data-art="pink"] img { object-fit: cover; }
+    .case-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #f4f4f7; }
     .card-body {
       padding: 24px 28px 28px;
       display: flex;
@@ -883,7 +885,6 @@
       place-items: center;
       position: relative;
     }
-    .case-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .meta-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -1446,6 +1447,386 @@
       .mythos-weights { grid-template-columns: 1fr; }
     }
 
+    /* PINKTOBER 2024 — Documentary Photography Experience */
+    .nav-default { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 16px; }
+    .nav-pinktober { display: none; width: 100%; align-items: center; justify-content: space-between; gap: 16px; }
+    body.is-pinktober { background: #080808; color: #F5F3F0; }
+    body.is-pinktober #bar { background: #E58BAF; }
+    body.is-pinktober nav {
+      background: rgba(8, 8, 8, 0.84);
+      border-bottom: 0.5px solid rgba(245, 243, 240, 0.12);
+    }
+    body.is-pinktober .nav-default { display: none; }
+    body.is-pinktober .nav-pinktober { display: flex; }
+    body.is-pinktober footer {
+      background: #000000;
+      color: #8c8c94;
+      border-top-color: rgba(245, 243, 240, 0.12);
+    }
+    body.is-pinktober footer a:hover { color: #F5F3F0; }
+    .pk-brand {
+      font-family: "Manrope", "Inter", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F5F3F0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .pk-brand:hover { text-decoration: none; color: #E58BAF; }
+    .pk-nav-links { display: flex; align-items: center; gap: 20px; }
+    .pk-nav-links a {
+      font-family: "Manrope", "Inter", sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #A7A7A7;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+    .pk-nav-links a:hover { color: #F5F3F0; text-decoration: none; }
+    .pk-nav-links a.pk-back-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 980px;
+      border: 0.5px solid rgba(229, 139, 175, 0.45);
+      color: #E58BAF;
+    }
+    .pk-nav-links a.pk-back-btn:hover { background: rgba(229, 139, 175, 0.14); color: #F5F3F0; }
+
+    #p-pinktober {
+      background: #080808;
+      color: #F5F3F0;
+      font-family: "Manrope", "Inter", sans-serif;
+    }
+    .pk-wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+    .pk-narrow { max-width: 920px; margin: 0 auto; padding: 0 28px; }
+
+    /* Hero */
+    .pk-hero {
+      position: relative;
+      min-height: calc(100svh - var(--nav-h));
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: #080808;
+    }
+    .pk-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 56% 42%;
+      transform: scale(1);
+      animation: pkZoom 20s ease-out forwards;
+      will-change: transform;
+    }
+    @keyframes pkZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.07); }
+    }
+    .pk-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(8, 8, 8, 0.88) 0%, rgba(8, 8, 8, 0.56) 44%, rgba(8, 8, 8, 0.18) 100%),
+        linear-gradient(180deg, rgba(8, 8, 8, 0.35) 0%, rgba(8, 8, 8, 0.08) 45%, rgba(8, 8, 8, 0.92) 100%);
+      pointer-events: none;
+    }
+    .pk-hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 64px 28px clamp(42px, 6vw, 68px);
+      display: grid;
+      grid-template-columns: minmax(0, 620px) 1fr;
+      align-items: end;
+      gap: 24px;
+    }
+    .pk-eyebrow {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #E58BAF;
+      margin-bottom: 14px;
+    }
+    .pk-cat {
+      display: inline-block;
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #A7A7A7;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 0.5px solid rgba(245, 243, 240, 0.2);
+    }
+    .pk-hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(46px, 7.2vw, 94px);
+      font-weight: 600;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      color: #F5F3F0;
+    }
+    .pk-hero h1 .pk-accent { color: #E58BAF; }
+    .pk-hero-sub {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 400;
+      color: #F5F3F0;
+      margin-top: 16px;
+    }
+    .pk-hero-desc {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: #d0ccc6;
+      max-width: 44ch;
+      margin-top: 14px;
+    }
+    .pk-scroll-cue {
+      justify-self: end;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      min-height: 44px;
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #A7A7A7;
+    }
+    .pk-scroll-cue:hover { color: #E58BAF; text-decoration: none; }
+    .pk-scroll-cue i {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #E58BAF);
+      display: block;
+    }
+
+    /* Chapters & Tonal Bands */
+    .pk-sec { padding: clamp(76px, 10vw, 136px) 0; position: relative; }
+    .pk-black { background: #080808; color: #F5F3F0; }
+    .pk-charcoal { background: #111111; color: #F5F3F0; }
+    .pk-cream { background: #F5F3F0; color: #111111; }
+    .pk-chapter-tag {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #E58BAF;
+      margin-bottom: 14px;
+    }
+    .pk-cream .pk-chapter-tag { color: #B94F78; }
+    .pk-h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(32px, 4.8vw, 58px);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .pk-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 56ch;
+      font-size: 16.5px;
+      line-height: 1.72;
+      color: #d4d0ca;
+    }
+    .pk-cream .pk-copy { color: #3a3735; }
+    .pk-serif-pull {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 500;
+      line-height: 1.24;
+      color: #B94F78;
+      margin-top: 10px;
+      padding-left: 18px;
+      border-left: 2px solid #E58BAF;
+    }
+
+    /* Editorial Photography Layouts (borderless, natural proportions) */
+    .pk-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+    .pk-split-rev {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: center;
+    }
+    .pk-fig { margin: 0; position: relative; }
+    .pk-fig img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform: translateY(var(--pk-py, 0px));
+      transition: transform 0.25s ease-out;
+    }
+    .pk-bw img { filter: grayscale(100%) contrast(1.06); }
+    .pk-cap {
+      margin-top: 14px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #A7A7A7;
+    }
+    .pk-cream .pk-cap { color: #6b6661; }
+    .pk-wide-media { margin-top: clamp(40px, 6vw, 68px); }
+    .pk-asym {
+      display: grid;
+      grid-template-columns: 1.32fr 0.68fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: end;
+      margin-top: clamp(32px, 5vw, 56px);
+    }
+    .pk-asym-2 {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+      margin-top: clamp(36px, 5vw, 60px);
+    }
+    .pk-stagger {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(24px, 4.5vw, 64px);
+      align-items: start;
+      margin-top: clamp(40px, 6vw, 72px);
+    }
+    .pk-stagger > *:last-child { margin-top: clamp(24px, 6vw, 84px); }
+
+    .pk-missing {
+      padding: 48px 24px;
+      border: 1px dashed #B94F78;
+      color: #E58BAF;
+      font-size: 13px;
+      text-align: center;
+      background: rgba(185, 79, 120, 0.08);
+    }
+
+    /* Closing Frame */
+    .pk-closing {
+      background: linear-gradient(180deg, #111111 0%, #080808 35%, #000000 100%);
+      color: #F5F3F0;
+      padding: clamp(84px, 11vw, 148px) 0 48px;
+    }
+    .pk-closing-statement {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.25;
+      margin: 36px 0;
+      color: #F5F3F0;
+    }
+    .pk-closing-statement span { display: block; }
+    .pk-closing-statement .pk-accent { color: #E58BAF; }
+    .pk-closing-frame {
+      position: relative;
+      margin-top: 48px;
+      overflow: hidden;
+    }
+    .pk-closing-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, #000000 100%);
+      pointer-events: none;
+    }
+    .pk-meta-credits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      padding: 36px 0;
+      margin-top: 48px;
+      border-top: 0.5px solid rgba(245, 243, 240, 0.14);
+      border-bottom: 0.5px solid rgba(245, 243, 240, 0.14);
+      font-size: 13px;
+    }
+    .pk-meta-credits span { display: block; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #A7A7A7; margin-bottom: 4px; }
+    .pk-meta-credits b { font-weight: 500; color: #F5F3F0; }
+    .pk-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-top: 32px;
+    }
+    .pk-footer-nav a { color: #E58BAF; min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 500; }
+    .pk-footer-nav a:hover { color: #F5F3F0; }
+
+    /* Subtle reveal & floating back-to-top */
+    .pk-rv {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s var(--ease-apple), transform 0.85s var(--ease-apple);
+    }
+    .pk-rv.in { opacity: 1; transform: none; }
+    .pk-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 25;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 980px;
+      border: 0.5px solid rgba(229, 139, 175, 0.45);
+      background: rgba(17, 17, 17, 0.86);
+      backdrop-filter: blur(12px);
+      color: #F5F3F0;
+      font: 500 12px/1 "Manrope", sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .pk-top.show { opacity: 1; pointer-events: auto; }
+    body:not(.is-pinktober) .pk-top { display: none; }
+    .pk-top:hover { border-color: #E58BAF; color: #E58BAF; transform: translateY(-2px); }
+
+    @media (max-width: 900px) {
+      .pk-hero-inner, .pk-split, .pk-split-rev, .pk-asym, .pk-asym-2, .pk-stagger {
+        grid-template-columns: 1fr;
+      }
+      .pk-scroll-cue { justify-self: start; align-items: flex-start; }
+      .pk-stagger > *:last-child { margin-top: 0; }
+    }
+    @media (max-width: 640px) {
+      .pk-wrap, .pk-narrow { padding: 0 20px; }
+      .pk-brand { font-size: 10.5px; letter-spacing: 0.08em; }
+      .pk-nav-links { gap: 8px; }
+      .pk-nav-links .pk-hide-sm { display: none; }
+      .pk-nav-links a.pk-back-btn { padding: 0 11px; font-size: 11px; letter-spacing: 0.06em; }
+      .pk-hero-inner { padding: 48px 20px 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pk-hero-bg { animation: none; transform: none; }
+      .pk-rv { opacity: 1; transform: none; transition: none; }
+      .pk-fig img { transform: none !important; transition: none; }
+    }
+    body.still .pk-hero-bg { animation: none; transform: none; }
+    body.still .pk-rv { opacity: 1; transform: none; }
+    body.still .pk-fig img { transform: none !important; }
+
     /* Footer */
     footer {
       background: var(--surface-light);
@@ -1598,14 +1979,24 @@
 
   <nav aria-label="Primary navigation">
     <div class="nav-inner">
-      <a class="brand" href="#home">Danny Bernard</a>
-      <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#work">Work</a>
-        <a class="desk-only" href="#about">About</a>
-        <a class="desk-only" href="#contact">Contact</a>
+      <div class="nav-default">
+        <a class="brand" href="#home">Danny Bernard</a>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#work">Work</a>
+          <a class="desk-only" href="#about">About</a>
+          <a class="desk-only" href="#contact">Contact</a>
+        </div>
+        <a class="nav-cta" href="#contact">Get in touch</a>
       </div>
-      <a class="nav-cta" href="#contact">Get in touch</a>
+      <div class="nav-pinktober">
+        <a class="pk-brand" href="#home">DANNY BERNARD / PHOTOGRAPHY</a>
+        <div class="pk-nav-links">
+          <a class="pk-hide-sm" href="#work">PROJECTS</a>
+          <a class="pk-hide-sm" href="#about">ABOUT</a>
+          <a class="pk-back-btn" href="#home">BACK TO PORTFOLIO</a>
+        </div>
+      </div>
     </div>
   </nav>
 
@@ -2047,9 +2438,9 @@
             <a class="project-card" href="#pinktober">
               <div class="card-visual" data-art="pink"></div>
               <div class="card-body">
-                <span class="card-kicker">Photography · Chennai Airport</span>
-                <h3>Pinktober campaign</h3>
-                <p>Breast cancer awareness photography and video bytes, in association with the Airport Authority of India.</p>
+                <span class="card-kicker">Documentary Photography · Chennai International Airport</span>
+                <h3>When Chennai Turned Pink — Pinktober 2024</h3>
+                <p>A Movement Beyond the Ribbon. Event documentary capturing the Pink Pledge Walk, performances, cycling, and human stories.</p>
               </div>
             </a>
             <a class="project-card" href="#womensday">
@@ -2919,44 +3310,8 @@
       </div>
     </div>
 
-    <!-- STORY: PINKTOBER -->
-    <div id="p-pinktober" class="band-light" hidden>
-      <div class="wrap-narrow">
-        <header class="page-hero centered">
-          <a class="back-link" href="#work">‹ All work</a>
-          <span class="eyebrow">Photography story</span>
-          <h1>Pinktober</h1>
-          <p class="section-lead">October, in pink, at Chennai Airport.</p>
-        </header>
-        <figure class="case-cover" data-art="pink"></figure>
-        <section class="story-chap">
-          <div>
-            <span class="eyebrow">Chapter 1</span>
-            <h2>The cause</h2>
-            <p>A breast cancer awareness campaign by a women’s wellness organization, with the Airport Authority of India.</p>
-          </div>
-          <figure class="fig-card" data-art="pink"></figure>
-        </section>
-        <section class="story-chap flip">
-          <div>
-            <span class="eyebrow">Chapter 2</span>
-            <h2>The moments</h2>
-            <p>As one of the photographers, I captured the event for social media.</p>
-          </div>
-          <figure class="fig-card" data-art="pink"></figure>
-        </section>
-        <section class="story-chap">
-          <div>
-            <span class="eyebrow">Chapter 3</span>
-            <h2>The voices</h2>
-            <p>I recorded video bytes for promotional use.</p>
-          </div>
-          <figure class="fig-card" data-art="pink"></figure>
-        </section>
-        <p class="story-credit">Photography and video bytes: Danny Bernard, one of the campaign photographers.</p>
-        <div class="next-case"><a class="back-link" href="#work">‹ All work</a><a class="link-arrow" href="#womensday">Next: Every woman is unique</a></div>
-      </div>
-    </div>
+    <!-- STORY: PINKTOBER 2024 -->
+    <div id="p-pinktober" hidden></div>
 
     <!-- STORY: WOMEN'S DAY -->
     <div id="p-womensday" class="band-light" hidden>
@@ -3071,10 +3426,20 @@
     </div>
   </footer>
 
+  <button class="pk-top" id="pkTop" type="button" aria-label="Back to top">↑ Top</button>
+
+  <script src="data/pinktober2024.js"></script>
   <script>
-    // Optional override map: add real project images here when available (e.g. { vka: "images/vka.jpg" })
+    // Asset map using Danny's actual project images in site/images/
     var ASSET_IMAGES = {
-      mythos: "images/mythos.jpg"
+      vka: { src: "images/vka.jpg.png", alt: "VKA healthcare app doctor, patient, and clinical associate mobile interfaces" },
+      howdy: { src: "images/howdy.jpg", alt: "Howdy web and mobile interface showcase" },
+      cmda: { src: "images/cmda.jpg", alt: "CMDA website redesign featuring 3D Chennai Metropolitan Area map" },
+      taei: { src: "images/taei.jpg", alt: "TAEI app and web platform clinical dashboard and six-pillar portal" },
+      guidance: { src: "images/guidance.jpg", alt: "Guidance Tamil Nadu investment portal website enhancements" },
+      social: { src: "images/social.jpg", alt: "Howdy social media promotional posters" },
+      pink: { src: "images/Pinktober/DSC01344.webp", alt: "When Chennai Turned Pink — Pinktober 2024 documentary photography" },
+      mythos: { src: "images/mythos.jpg", alt: "Mythos VFX Studio responsive website showcase on MacBook and iPhone" }
     };
 
     var ART_TEMPLATES = {
@@ -3160,49 +3525,255 @@
     document.querySelectorAll("[data-art]").forEach(function (el) {
       var key = el.getAttribute("data-art");
       if (ASSET_IMAGES[key]) {
-        el.innerHTML = '<img src="' + ASSET_IMAGES[key] + '" alt="">';
+        var asset = ASSET_IMAGES[key];
+        el.innerHTML = '<img src="' + asset.src + '" alt="' + asset.alt + '" loading="lazy">';
       } else if (ART_TEMPLATES[key]) {
         el.innerHTML = ART_TEMPLATES[key]();
       }
     });
 
-    // Hash routing + smooth section anchor scrolling
-    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function route() {
-      var raw = location.hash.slice(1) || "home";
-      var anchor = (raw === "about" || raw === "contact") ? raw : null;
-      var id = anchor ? "home" : raw;
-      if (!document.getElementById("p-" + id)) id = "home";
+    // Reusable documentary components for #p-pinktober driven by site/data/pinktober2024.js
+    (function buildPinktoberPage() {
+      var mount = document.getElementById("p-pinktober");
+      var data = window.PINKTOBER_2024;
+      if (!mount || !data) return;
 
-      document.querySelectorAll("main > div").forEach(function (page) {
-        page.hidden = page.id !== "p-" + id;
-      });
-
-      var activeHref = anchor ? ("#" + anchor) : (id === "home" ? "#home" : "#work");
-      document.querySelectorAll(".nav-links a").forEach(function (a) {
-        if (a.getAttribute("href") === activeHref) {
-          a.setAttribute("aria-current", "page");
-        } else {
-          a.removeAttribute("aria-current");
-        }
-      });
-
-      if (anchor) {
-        var sec = document.getElementById(anchor);
-        if (sec) sec.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
-      } else {
-        scrollTo({ top: 0, behavior: "auto" });
+      function assetUrl(key) {
+        var item = data.images[key];
+        return item ? data.basePath + item.file : "";
       }
-    }
-    addEventListener("hashchange", route);
-    route();
+
+      function EditorialImage(key, opts) {
+        opts = opts || {};
+        var item = data.images[key];
+        if (!item) return '<div class="pk-missing">Missing asset key: ' + key + '</div>';
+        var cls = "pk-fig" + (opts.bw ? " pk-bw" : "") + (opts.reveal === false ? "" : " pk-rv");
+        var loading = item.eager ? "eager" : "lazy";
+        var parallaxAttr = opts.parallax ? ' data-pk-parallax="1"' : "";
+        var captionHtml = opts.caption ? '<figcaption class="pk-cap">' + opts.caption + '</figcaption>' : "";
+        return '<figure class="' + cls + '">' +
+          '<img src="' + assetUrl(key) + '" alt="' + item.alt + '" loading="' + loading + '" decoding="async"' + parallaxAttr +
+          ' onerror="this.outerHTML=\'<div class=pk-missing>Missing asset: ' + item.file + '</div>\'">' +
+          captionHtml +
+        '</figure>';
+      }
+
+      function ProjectHero() {
+        var heroItem = data.images.hero;
+        return '<header class="pk-hero">' +
+          '<img class="pk-hero-bg" src="' + assetUrl("hero") + '" alt="' + heroItem.alt + '" fetchpriority="high" decoding="async" onerror="this.remove()">' +
+          '<div class="pk-hero-scrim" aria-hidden="true"></div>' +
+          '<div class="pk-hero-inner">' +
+            '<div>' +
+              '<span class="pk-eyebrow">' + data.meta.dateLabel + '</span>' +
+              '<span class="pk-cat">' + data.meta.category + '</span>' +
+              '<h1>WHEN<br>CHENNAI<br><span class="pk-accent">TURNED PINK.</span></h1>' +
+              '<p class="pk-hero-sub">' + data.meta.subtitle + '</p>' +
+              '<p class="pk-hero-desc">An evening of awareness, courage and collective action, captured through my lens.</p>' +
+            '</div>' +
+            '<a class="pk-scroll-cue" href="#pk-opening"><span>SCROLL TO EXPERIENCE THE STORY</span><i aria-hidden="true"></i></a>' +
+          '</div>' +
+        '</header>';
+      }
+
+      function StoryChapter(cfg) {
+        return '<section' + (cfg.id ? ' id="' + cfg.id + '"' : '') + ' class="pk-sec ' + cfg.band + '">' +
+          '<div class="pk-wrap">' + cfg.html + '</div>' +
+        '</section>';
+      }
+
+      function ClosingFrame() {
+        return '<section class="pk-closing">' +
+          '<div class="pk-wrap">' +
+            '<div class="pk-rv" style="max-width:62ch">' +
+              '<span class="pk-chapter-tag">The Final Frame</span>' +
+              '<h2 class="pk-h2">THE STORY CONTINUES.</h2>' +
+              '<div class="pk-copy">' +
+                '<p>As the activities came to an end, the message remained.</p>' +
+                '<p>The photographs captured a campaign filled with colour, energy, creativity and togetherness.</p>' +
+                '<p>But beyond the pink lights, performances, walks and celebrations was something more meaningful: a reminder that conversations around breast cancer awareness should continue long after October.</p>' +
+                '<p>And that is what makes these moments worth preserving.</p>' +
+              '</div>' +
+              '<div class="pk-closing-statement">' +
+                '<span>A CITY UNITED.</span>' +
+                '<span>A MESSAGE THAT MATTERS.</span>' +
+                '<span class="pk-accent">WHEN CHENNAI TURNED PINK.</span>' +
+                '<span style="font-family:Cormorant Garamond,serif;font-style:italic;font-size:0.7em;color:#A7A7A7;margin-top:8px">Captured through my lens.</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="pk-closing-frame">' + EditorialImage("bwPoster", { bw: true, parallax: true }) + '</div>' +
+            '<dl class="pk-meta-credits">' +
+              '<div><span>Event</span><b>' + data.meta.event + '</b></div>' +
+              '<div><span>Location</span><b>' + data.meta.location + '</b></div>' +
+              '<div><span>Category</span><b>Event Documentary / Social Awareness / Photography</b></div>' +
+              '<div><span>Photographer</span><b>' + data.meta.photographer + '</b></div>' +
+            '</dl>' +
+            '<div class="pk-footer-nav">' +
+              '<a href="#work">‹ All work</a>' +
+              '<a href="#womensday">Next: Every woman is unique ›</a>' +
+            '</div>' +
+          '</div>' +
+        '</section>';
+      }
+
+      var sec02 = StoryChapter({
+        id: "pk-opening",
+        band: "pk-charcoal",
+        html: '<div class="pk-split">' +
+          '<div class="pk-rv">' +
+            '<h2 class="pk-h2">A DIFFERENT SHADE OF OCTOBER.</h2>' +
+            '<div class="pk-copy">' +
+              '<p>October is recognised around the world as Breast Cancer Awareness Month.</p>' +
+              '<p>In 2024, Chennai became part of that movement through Pinktober, bringing awareness into public spaces and everyday conversations.</p>' +
+              '<p>Under the campaign theme, “Namma Chennai Airport Turns Pink”, familiar surroundings became a canvas for an important cause.</p>' +
+              '<p>Pink lights, ribbons, messages and people united by a purpose.</p>' +
+              '<p>It was more than an event. It was a reminder that awareness begins when people come together.</p>' +
+            '</div>' +
+          '</div>' +
+          EditorialImage("walkUmbrella", { caption: "A CITY UNITED BY A COLOUR. A COMMUNITY UNITED BY A CAUSE.", parallax: true }) +
+        '</div>'
+      });
+
+      var sec03 = StoryChapter({
+        band: "pk-cream",
+        html: '<div class="pk-rv">' +
+            '<span class="pk-chapter-tag">CHAPTER 01 / THE PINK PLEDGE WALK</span>' +
+            '<h2 class="pk-h2">THE MOVEMENT BEGINS.</h2>' +
+            '<div class="pk-copy">' +
+              '<p>A message becomes powerful when people carry it forward.</p>' +
+              '<p>The Pink Pledge Walk brought participants together, with handmade placards and messages encouraging breast cancer awareness, early detection and support.</p>' +
+              '<p>Every sign carried a thought. Every participant represented a voice.</p>' +
+              '<p>Some messages spoke of hope. Others reminded people of the importance of checking their health and not ignoring the signs.</p>' +
+              '<p>And together, they turned an ordinary walk into a collective statement.</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pk-wide-media">' + EditorialImage("pledgeBanner", { parallax: true }) + '</div>' +
+          '<div class="pk-asym">' +
+            EditorialImage("placards") +
+            EditorialImage("earlyDetection", { bw: true, caption: "EVERY STEP CARRIES A MESSAGE." }) +
+          '</div>'
+      });
+
+      var sec04 = StoryChapter({
+        band: "pk-black",
+        html: '<div class="pk-rv">' +
+            '<span class="pk-chapter-tag">CHAPTER 02 / PERFORMANCE &amp; EXPRESSION</span>' +
+            '<h2 class="pk-h2">WHEN AWARENESS FOUND ITS RHYTHM.</h2>' +
+            '<div class="pk-copy">' +
+              '<p>Awareness doesn’t always have to begin with a speech. Sometimes, it begins with music.</p>' +
+              '<p>The campaign brought energy into public spaces through dance and flash mob performances. Participants came together, turning awareness into something engaging, expressive and impossible to ignore.</p>' +
+              '<p>Movement became a language of its own. The smiles, the rhythm, the spontaneous participation — every moment added a different dimension to the campaign.</p>' +
+              '<p>Because sometimes, the best way to spread a message is to make people stop, watch and become part of it.</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pk-wide-media">' + EditorialImage("danceMain", { parallax: true }) + '</div>' +
+          '<div class="pk-asym-2">' +
+            EditorialImage("dancePhone") +
+            EditorialImage("danceRed") +
+          '</div>'
+      });
+
+      var sec05 = StoryChapter({
+        band: "pk-charcoal",
+        html: '<div class="pk-rv">' +
+            '<span class="pk-chapter-tag">CHAPTER 03 / COMMUNITY PARTICIPATION</span>' +
+            '<h2 class="pk-h2">EVERY STEP CARRIES A MESSAGE.</h2>' +
+            '<div class="pk-copy">' +
+              '<p>From walking together beneath a sea of pink umbrellas to cyclists taking the awareness message onto the streets, the campaign extended beyond a single gathering.</p>' +
+              '<p>The Pink Pledge Walk and cycling activities reflected the same spirit: participation, solidarity and collective responsibility.</p>' +
+              '<p>A pink ribbon on a bicycle. A group moving together. A line of people carrying the same message. Different journeys, one cause.</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pk-wide-media">' + EditorialImage("cyclingGroup", { parallax: true }) + '</div>' +
+          '<div class="pk-asym">' +
+            EditorialImage("walkUmbrella") +
+            EditorialImage("cyclingRibbon", { caption: "DIFFERENT JOURNEYS. ONE CAUSE." }) +
+          '</div>'
+      });
+
+      var sec06 = StoryChapter({
+        band: "pk-cream",
+        html: '<div class="pk-split">' +
+            '<div class="pk-rv">' +
+              '<span class="pk-chapter-tag">CHAPTER 04 / CREATIVE AWARENESS</span>' +
+              '<h2 class="pk-h2">CREATIVITY WITH A PURPOSE.</h2>' +
+              '<div class="pk-copy">' +
+                '<p>Not every message needs a microphone.</p>' +
+                '<p>Some are painted by hand. Some are drawn in colour. Some are written on simple sheets of paper and held high for everyone to see.</p>' +
+                '<p>The creative awareness activities brought together art, participation and education. From pink handprints to awareness artwork and handmade posters, each creation communicated something meaningful.</p>' +
+                '<p class="pk-serif-pull">EARLY DETECTION SAVES LIVES.</p>' +
+              '</div>' +
+            '</div>' +
+            EditorialImage("paintedHand") +
+          '</div>' +
+          '<div class="pk-wide-media">' + EditorialImage("rangoli", { parallax: true }) + '</div>' +
+          '<div class="pk-stagger">' +
+            EditorialImage("healCancer") +
+            EditorialImage("earlyDetection", { bw: true }) +
+          '</div>'
+      });
+
+      var sec07 = StoryChapter({
+        band: "pk-black",
+        html: '<div class="pk-split-rev">' +
+            EditorialImage("screeningReg", { bw: true }) +
+            '<div class="pk-rv">' +
+              '<span class="pk-chapter-tag">CHAPTER 05 / AWARENESS &amp; SCREENING</span>' +
+              '<h2 class="pk-h2">BEYOND THE CELEBRATION.</h2>' +
+              '<div class="pk-copy">' +
+                '<p>Behind the vibrant activities was a much more important conversation.</p>' +
+                '<p>Breast cancer awareness, the importance of early detection, and encouraging people to seek appropriate screening and medical guidance.</p>' +
+                '<p>The campaign’s awareness material promoted free breast cancer screening, while participants and volunteers helped bring the message closer to the public.</p>' +
+                '<p>These quieter moments were just as important as the larger celebrations. Because the real purpose of awareness is not simply to be seen. It is to make a difference.</p>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pk-asym" style="margin-top:clamp(44px,6vw,76px)">' +
+            EditorialImage("bwPoster", { bw: true }) +
+            EditorialImage("screeningPosters") +
+          '</div>'
+      });
+
+      var sec08 = StoryChapter({
+        band: "pk-charcoal",
+        html: '<div class="pk-split">' +
+            '<div class="pk-rv">' +
+              '<span class="pk-chapter-tag">CHAPTER 06 / HUMAN STORIES</span>' +
+              '<h2 class="pk-h2">THE PEOPLE BEHIND THE PINK.</h2>' +
+              '<div class="pk-copy">' +
+                '<p>Behind every successful campaign are people who give their time, energy and enthusiasm to make it happen.</p>' +
+                '<p>The volunteers. The participants. The organisers. The performers. The people who quietly supported every activity.</p>' +
+                '<p>My camera found stories in their expressions, interactions and little moments of connection.</p>' +
+                '<p>These are the frames that remind me that event photography isn’t only about documenting what happened. It is about preserving the people who made it happen.</p>' +
+              '</div>' +
+            '</div>' +
+            EditorialImage("volunteers", { bw: true }) +
+          '</div>' +
+          '<div class="pk-wide-media">' + EditorialImage("candidMoment", { bw: true, parallax: true }) + '</div>' +
+          '<div class="pk-stagger">' +
+            EditorialImage("behindLens", { bw: true }) +
+            EditorialImage("pinkBalloons") +
+          '</div>'
+      });
+
+      mount.innerHTML = ProjectHero() + sec02 + sec03 + sec04 + sec05 + sec06 + sec07 + sec08 + ClosingFrame();
+    })();
 
     // Scroll progress bar, Apple-style scroll reveal & Sequential Experience/Education focus
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var pkTopBtn = document.getElementById("pkTop");
+    if (pkTopBtn) {
+      pkTopBtn.addEventListener("click", function () {
+        scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+      });
+    }
+
     var bar = document.getElementById("bar");
     var seqItems = Array.prototype.slice.call(document.querySelectorAll("#journey .seq-item"));
     var seqCount = document.getElementById("seqCount");
     var seqFill = document.getElementById("seqFill");
     var seqBtns = Array.prototype.slice.call(document.querySelectorAll("#journey .seq-sec-btn"));
+    var pkParallaxImgs = Array.prototype.slice.call(document.querySelectorAll("[data-pk-parallax]"));
 
     function updateJourney() {
       if (!seqItems.length) return;
@@ -3236,9 +3807,52 @@
 
     function updateScroll() {
       var max = document.documentElement.scrollHeight - innerHeight;
-      bar.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+      if (bar) bar.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+      if (pkTopBtn) pkTopBtn.classList.toggle("show", document.body.classList.contains("is-pinktober") && scrollY > 520);
+      if (!calm && !document.body.classList.contains("still") && document.body.classList.contains("is-pinktober")) {
+        pkParallaxImgs.forEach(function (img) {
+          var r = img.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < innerHeight) {
+            var offset = ((r.top + r.height * 0.5) / innerHeight - 0.5) * -18;
+            img.style.setProperty("--pk-py", offset.toFixed(1) + "px");
+          }
+        });
+      }
       updateJourney();
     }
+
+    // Hash routing + smooth section anchor scrolling
+    function route() {
+      var raw = location.hash.slice(1) || "home";
+      var anchor = (raw === "about" || raw === "contact" || raw === "pk-opening") ? raw : null;
+      var id = (raw === "about" || raw === "contact") ? "home" : (raw === "pk-opening" ? "pinktober" : raw);
+      if (!document.getElementById("p-" + id)) id = "home";
+
+      document.body.classList.toggle("is-pinktober", id === "pinktober");
+      document.querySelectorAll("main > div").forEach(function (page) {
+        page.hidden = page.id !== "p-" + id;
+      });
+
+      var activeHref = anchor ? ("#" + anchor) : (id === "home" ? "#home" : "#work");
+      document.querySelectorAll(".nav-links a").forEach(function (a) {
+        if (a.getAttribute("href") === activeHref) {
+          a.setAttribute("aria-current", "page");
+        } else {
+          a.removeAttribute("aria-current");
+        }
+      });
+
+      if (anchor) {
+        var sec = document.getElementById(anchor);
+        if (sec) sec.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+      } else {
+        scrollTo({ top: 0, behavior: "auto" });
+      }
+      updateScroll();
+    }
+    addEventListener("hashchange", route);
+    route();
+
     var scrollTick = false;
     addEventListener("scroll", function () {
       if (!scrollTick) {
@@ -3250,7 +3864,6 @@
       }
     }, { passive: true });
     addEventListener("resize", updateJourney);
-    updateScroll();
 
     if (!calm && "IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
@@ -3261,9 +3874,9 @@
           }
         });
       }, { threshold: 0.08 });
-      document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
+      document.querySelectorAll(".rv, .pk-rv").forEach(function (el) { io.observe(el); });
     } else {
-      document.querySelectorAll(".rv").forEach(function (el) { el.classList.add("in"); });
+      document.querySelectorAll(".rv, .pk-rv").forEach(function (el) { el.classList.add("in"); });
     }
 
     // Subtle multi-plane 3D parallax on hero 3D character + organic wave
