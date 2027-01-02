@@ -131,5 +131,78 @@ window.PINKTOBER_2024 = {
       purpose: "Pink balloons",
       alt: "Woman holding three bright pink balloons outside the airport terminal"
     }
-  }
+  },
+  articles: [
+    {
+      id: "nie-airport-pinktober",
+      featured: true,
+      source: "The New Indian Express",
+      date: "26 Oct 2024",
+      tag: "Chennai Airport · Campaign Coverage",
+      readTime: "3 min read",
+      title: "Pinktober: Campaign that cares",
+      dek: "How Chennai International Airport, India Turns Pink, and student volunteers marked a ninth consecutive year of walks, human chains, and on-site screening.",
+      body: [
+        "Marking nine consecutive years of Namma Chennai Airport Turns Pink, India Turns Pink and Kalyanmayee (the women’s wing of the Airports Authority of India) turned Terminal T2 into an active public-health corridor under the slogan ‘Beat breast cancer before’.",
+        "Students from colleges across Chennai joined airport staff for pink ribbon walks, human chains, and signature campaigns, while a dedicated Pink Clinic inaugurated by Tamil Nadu Governor R.N. Ravi offered free iBreastExam screenings to ground-level personnel, airline staff, customs officers, and travellers."
+      ],
+      url: "https://www.newindianexpress.com/cities/chennai/2024/Oct/26/pinktober-campaign-that-cares"
+    },
+    {
+      id: "hindu-chennai-rallies",
+      source: "The Hindu",
+      date: "27 Oct 2024",
+      tag: "City Dispatch · Walkathons & Bikeathon",
+      readTime: "2 min read",
+      title: "Rallies to raise awareness on breast cancer held in Chennai",
+      dek: "From a 5,000-strong Island Grounds walkathon to 250 women riders forming a giant pink ribbon at YMCA Ground, Chennai closed Pinktober in motion.",
+      body: [
+        "Across Chennai’s final weekend of Pinktober 2024, CAN-STOP and Rotary District 3234 hosted the 15th annual ‘One Walk One Hope’ walkathon around Island Grounds with more than 5,000 participants and squash champion Joshna Chinappa.",
+        "On the same weekend, a women’s pink bikeathon flagged off from Vadapalani culminated at YMCA Ground, where 250 riders and volunteers formed a giant human pink ribbon spotlighting self-examination and early detection."
+      ],
+      url: "https://www.thehindu.com/news/cities/chennai/rallies-to-raise-awareness-on-breast-cancer-held-in-chennai/article68803188.ece"
+    },
+    {
+      id: "nie-one-walk",
+      source: "The New Indian Express",
+      date: "28 Oct 2024",
+      tag: "Community · Public Health",
+      readTime: "2 min read",
+      title: "Breast cancer: A walk to spread the word",
+      dek: "Students, cyclists, corporate teams, and Rotarians walked 3.5 km in pink caps and ribbons to challenge the stigma around screening.",
+      body: [
+        "Bringing together school and college students, cyclists, and community volunteers along a 3.5 km route around Island Grounds, the ‘One Walk One Hope’ march focused on everyday conversations around breast health.",
+        "Organisers emphasised regular self-breast examination and dispelling fear so that early symptoms are met with timely clinical care rather than hesitation."
+      ],
+      url: "https://www.newindianexpress.com/cities/chennai/2024/Oct/28/breast-cancer-a-walk-to-spread-the-word"
+    },
+    {
+      id: "hindu-men-in-pink",
+      source: "The Hindu",
+      date: "19 Oct 2024",
+      tag: "Advocacy · #TalkPink",
+      readTime: "2 min read",
+      title: "Men sport pink to spread awareness on breast cancer in Chennai",
+      dek: "College students and male advocates walked in pink to highlight how family and community support drives earlier diagnosis.",
+      body: [
+        "Inaugurated in Chennai by Lok Sabha MP Kanimozhi Karunanidhi under Apollo Cancer Centres’ #TalkPink initiative, the ‘Men in Pink’ walkathon encouraged men to actively champion women’s preventive health.",
+        "Participants carried placards underscoring a simple truth echoed across Pinktober events citywide: supportive families and early detection change treatment outcomes."
+      ],
+      url: "https://www.thehindu.com/news/cities/chennai/men-sport-pink-to-spread-awareness-on-breast-cancer-in-chennai/article68772044.ece"
+    },
+    {
+      id: "who-gbci-pinktober",
+      source: "World Health Organization",
+      date: "October 2024",
+      tag: "Global Framework · GBCI",
+      readTime: "4 min read",
+      title: "WHO Global Breast Cancer Initiative: Breast cancer awareness month",
+      dek: "The global public-health roadmap connecting local Pinktober movements to early detection, timely diagnosis, and equitable care.",
+      body: [
+        "Every October, the World Health Organization’s Global Breast Cancer Initiative rallies communities and health systems around three pillars: health promotion for early detection, timely clinical diagnosis, and comprehensive treatment.",
+        "Grassroots city drives like Chennai’s airport campaigns bring the first pillar directly into public life—turning ordinary transit spaces into moments of education and action."
+      ],
+      url: "https://www.who.int/news-room/events/detail/2024/10/01/default-calendar/who-global-breast-cancer-initiative--breast-cancer-awareness-month"
+    }
+  ]
 };
