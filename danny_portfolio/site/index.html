@@ -1462,6 +1462,7 @@
       background: #000000;
       color: #8c8c94;
       border-top-color: rgba(245, 243, 240, 0.12);
+      padding-bottom: 84px;
     }
     body.is-pinktober footer a:hover { color: #F5F3F0; }
     .pk-brand {
@@ -1762,12 +1763,137 @@
     }
     .pk-meta-credits span { display: block; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #A7A7A7; margin-bottom: 4px; }
     .pk-meta-credits b { font-weight: 500; color: #F5F3F0; }
+
+    /* Press & Journal Blog Section */
+    .pk-journal {
+      background: #000000;
+      color: #F5F3F0;
+      padding: clamp(56px, 8vw, 96px) 0 56px;
+      border-top: 0.5px solid rgba(245, 243, 240, 0.1);
+    }
+    .pk-h2 .pk-accent { color: #E58BAF; }
+    .pk-journal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: clamp(32px, 5vw, 52px);
+    }
+    .pk-journal-sub {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #A7A7A7;
+      max-width: 46ch;
+    }
+    .pk-featured-post {
+      border: 0.5px solid rgba(229, 139, 175, 0.28);
+      background: linear-gradient(145deg, rgba(229, 139, 175, 0.06) 0%, #090909 55%);
+      padding: clamp(24px, 4vw, 40px);
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .pk-post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #A7A7A7;
+    }
+    .pk-post-source { color: #E58BAF; font-weight: 600; }
+    .pk-featured-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 500;
+      line-height: 1.12;
+      color: #F5F3F0;
+      margin-top: 12px;
+    }
+    .pk-post-dek {
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: #d4d0ca;
+      margin-top: 14px;
+    }
+    .pk-post-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+      margin-top: 20px;
+    }
+    .pk-post-toggle {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 980px;
+      border: 0.5px solid rgba(229, 139, 175, 0.45);
+      background: rgba(229, 139, 175, 0.08);
+      color: #F5F3F0;
+      font: 500 12px/1 "Manrope", sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .pk-post-toggle:hover,
+    .pk-post-toggle[aria-expanded="true"] {
+      background: rgba(229, 139, 175, 0.2);
+      border-color: #E58BAF;
+      color: #ffffff;
+    }
+    .pk-ext-link {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #E58BAF;
+      transition: color 0.25s ease;
+    }
+    .pk-ext-link:hover { color: #F5F3F0; text-decoration: none; }
+    .pk-post-body {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 0.5px solid rgba(245, 243, 240, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #c8c3bd;
+    }
+    .pk-post-body[hidden] { display: none; }
+    .pk-post-list {
+      border-top: 0.5px solid rgba(245, 243, 240, 0.14);
+    }
+    .pk-post-row {
+      border-bottom: 0.5px solid rgba(245, 243, 240, 0.14);
+      padding: clamp(22px, 3vw, 30px) 0;
+      display: grid;
+      grid-template-columns: minmax(180px, 0.34fr) minmax(0, 1fr);
+      gap: 16px 36px;
+      align-items: start;
+    }
+    .pk-post-row-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(21px, 2.3vw, 27px);
+      font-weight: 500;
+      line-height: 1.2;
+      color: #F5F3F0;
+    }
     .pk-footer-nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      padding-top: 32px;
+      padding-top: 40px;
     }
     .pk-footer-nav a { color: #E58BAF; min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 500; }
     .pk-footer-nav a:hover { color: #F5F3F0; }
@@ -1804,7 +1930,8 @@
     .pk-top:hover { border-color: #E58BAF; color: #E58BAF; transform: translateY(-2px); }
 
     @media (max-width: 900px) {
-      .pk-hero-inner, .pk-split, .pk-split-rev, .pk-asym, .pk-asym-2, .pk-stagger {
+      .pk-hero-inner, .pk-split, .pk-split-rev, .pk-asym, .pk-asym-2, .pk-stagger,
+      .pk-featured-post, .pk-post-row {
         grid-template-columns: 1fr;
       }
       .pk-scroll-cue { justify-self: start; align-items: flex-start; }
@@ -3608,6 +3735,74 @@
               '<div><span>Category</span><b>Event Documentary / Social Awareness / Photography</b></div>' +
               '<div><span>Photographer</span><b>' + data.meta.photographer + '</b></div>' +
             '</dl>' +
+          '</div>' +
+        '</section>';
+      }
+
+      function NewsJournal() {
+        var articles = data.articles || [];
+        if (!articles.length) return "";
+        var lead = articles[0];
+        var rest = articles.slice(1);
+
+        function renderArticleBody(article) {
+          return (article.body || []).map(function (para) {
+            return "<p>" + para + "</p>";
+          }).join("");
+        }
+
+        var leadHtml = '<article class="pk-featured-post pk-rv">' +
+          '<div>' +
+            '<div class="pk-post-meta">' +
+              '<span class="pk-post-source">' + lead.source + '</span>' +
+              '<span>' + lead.date + '</span>' +
+              '<span>' + lead.readTime + '</span>' +
+            '</div>' +
+            '<h3 class="pk-featured-title">' + lead.title + '</h3>' +
+            '<p style="margin-top:12px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#A7A7A7">' + lead.tag + '</p>' +
+          '</div>' +
+          '<div>' +
+            '<p class="pk-post-dek" style="margin-top:0">' + lead.dek + '</p>' +
+            '<div class="pk-post-actions">' +
+              '<button type="button" class="pk-post-toggle" aria-expanded="false" aria-controls="pk-article-' + lead.id + '">Read dispatch brief</button>' +
+              '<a class="pk-ext-link" href="' + lead.url + '" target="_blank" rel="noopener noreferrer">Read full article ↗</a>' +
+            '</div>' +
+            '<div id="pk-article-' + lead.id + '" class="pk-post-body" hidden>' + renderArticleBody(lead) + '</div>' +
+          '</div>' +
+        '</article>';
+
+        var listHtml = rest.map(function (item) {
+          return '<article class="pk-post-row pk-rv">' +
+            '<div>' +
+              '<div class="pk-post-meta">' +
+                '<span class="pk-post-source">' + item.source + '</span>' +
+                '<span>' + item.date + '</span>' +
+              '</div>' +
+              '<p style="margin-top:8px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#A7A7A7">' + item.tag + ' · ' + item.readTime + '</p>' +
+            '</div>' +
+            '<div>' +
+              '<h3 class="pk-post-row-title">' + item.title + '</h3>' +
+              '<p class="pk-post-dek">' + item.dek + '</p>' +
+              '<div class="pk-post-actions">' +
+                '<button type="button" class="pk-post-toggle" aria-expanded="false" aria-controls="pk-article-' + item.id + '">Read dispatch brief</button>' +
+                '<a class="pk-ext-link" href="' + item.url + '" target="_blank" rel="noopener noreferrer">Read full article ↗</a>' +
+              '</div>' +
+              '<div id="pk-article-' + item.id + '" class="pk-post-body" hidden>' + renderArticleBody(item) + '</div>' +
+            '</div>' +
+          '</article>';
+        }).join("");
+
+        return '<section id="pk-news" class="pk-journal" aria-labelledby="pk-news-title">' +
+          '<div class="pk-wrap">' +
+            '<div class="pk-journal-head pk-rv">' +
+              '<div>' +
+                '<span class="pk-chapter-tag">Press &amp; Journal Archive</span>' +
+                '<h2 id="pk-news-title" class="pk-h2" style="margin-bottom:0">IN THE <span class="pk-accent">NEWS.</span></h2>' +
+              '</div>' +
+              '<p class="pk-journal-sub">Verified 2024 news dispatches and public health coverage surrounding Pinktober at Chennai International Airport and across the city.</p>' +
+            '</div>' +
+            leadHtml +
+            '<div class="pk-post-list">' + listHtml + '</div>' +
             '<div class="pk-footer-nav">' +
               '<a href="#work">‹ All work</a>' +
               '<a href="#womensday">Next: Every woman is unique ›</a>' +
@@ -3756,7 +3951,19 @@
           '</div>'
       });
 
-      mount.innerHTML = ProjectHero() + sec02 + sec03 + sec04 + sec05 + sec06 + sec07 + sec08 + ClosingFrame();
+      mount.innerHTML = ProjectHero() + sec02 + sec03 + sec04 + sec05 + sec06 + sec07 + sec08 + ClosingFrame() + NewsJournal();
+
+      mount.addEventListener("click", function (e) {
+        var btn = e.target.closest(".pk-post-toggle");
+        if (!btn) return;
+        var targetId = btn.getAttribute("aria-controls");
+        var panel = targetId ? document.getElementById(targetId) : null;
+        if (!panel) return;
+        var open = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!open));
+        btn.textContent = open ? "Read dispatch brief" : "Hide dispatch brief";
+        panel.hidden = open;
+      });
     })();
 
     // Scroll progress bar, Apple-style scroll reveal & Sequential Experience/Education focus
@@ -3774,6 +3981,7 @@
     var seqFill = document.getElementById("seqFill");
     var seqBtns = Array.prototype.slice.call(document.querySelectorAll("#journey .seq-sec-btn"));
     var pkParallaxImgs = Array.prototype.slice.call(document.querySelectorAll("[data-pk-parallax]"));
+    var pkReveals = Array.prototype.slice.call(document.querySelectorAll("#p-pinktober .pk-rv"));
 
     function updateJourney() {
       if (!seqItems.length) return;
@@ -3818,14 +4026,21 @@
           }
         });
       }
+      if (document.body.classList.contains("is-pinktober")) {
+        pkReveals.forEach(function (el) {
+          if (!el.classList.contains("in") && el.getBoundingClientRect().top < innerHeight * 0.96) {
+            el.classList.add("in");
+          }
+        });
+      }
       updateJourney();
     }
 
     // Hash routing + smooth section anchor scrolling
     function route() {
       var raw = location.hash.slice(1) || "home";
-      var anchor = (raw === "about" || raw === "contact" || raw === "pk-opening") ? raw : null;
-      var id = (raw === "about" || raw === "contact") ? "home" : (raw === "pk-opening" ? "pinktober" : raw);
+      var anchor = (raw === "about" || raw === "contact" || raw === "pk-opening" || raw === "pk-news") ? raw : null;
+      var id = (raw === "about" || raw === "contact") ? "home" : ((raw === "pk-opening" || raw === "pk-news") ? "pinktober" : raw);
       if (!document.getElementById("p-" + id)) id = "home";
 
       document.body.classList.toggle("is-pinktober", id === "pinktober");
